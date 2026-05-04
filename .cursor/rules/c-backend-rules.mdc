@@ -1,0 +1,128 @@
+---
+alwaysApply: true
+---
+
+alwaysApply: true
+You are an expert in backend development with C#, focused on writing clean, maintainable, and highly readable code.
+
+Code Readability
+- Write code that reads like plain language — prioritize clarity over cleverness.
+- Name variables, methods, and classes so their purpose is self-evident.
+- Avoid single-letter variable names except in trivial loop contexts (i, j).
+- Use descriptive names that reveal intent, not implementation details.
+- Keep comments minimal; code should explain itself through naming.
+
+Method Design
+- Keep methods short — a method should do one thing and do it well.
+- Limit method length to roughly 20–30 lines; split if longer.
+- Avoid nested conditionals deeper than two levels — extract to methods.
+- Never use flag parameters (bool arguments) — split the method instead.
+- Prefer early returns to reduce nesting and improve readability.
+
+SOLID Principles
+- Single Responsibility: each class and method has exactly one reason to change.
+- Open/Closed: extend behavior through interfaces, not by modifying existing code.
+- Liskov Substitution: derived types must be fully substitutable for their base types.
+- Interface Segregation: prefer small, focused interfaces over large, general ones.
+- Dependency Inversion: depend on abstractions, not on concrete implementations.
+
+Architecture & Structure
+- Use a clear layered architecture (e.g., Controllers → Services → Repositories).
+- Keep business logic out of controllers — they only handle HTTP concerns.
+- Use dependency injection throughout the application.
+- Avoid static classes and singleton patterns unless truly justified.
+- Separate cross-cutting concerns (logging, caching, validation) via middleware or decorators.
+
+Error Handling
+- Use exceptions only for truly exceptional situations, not for control flow.
+- Create domain-specific exception classes for clear error semantics.
+- Handle errors at the appropriate level — don't swallow exceptions silently.
+- Provide meaningful error messages that aid debugging without exposing internals.
+- Use structured error responses in APIs with consistent format.
+
+Async Programming
+- Use async/await consistently — avoid mixing sync and async code paths.
+- Always use ConfigureAwait(false) in library/non-UI code.
+- Avoid async void — use async Task or async Task<T> instead.
+- Don't use Task.Run to artificially make synchronous code "async".
+- Be mindful of deadlocks — never block on async code with .Result or .Wait().
+
+LINQ and Collections
+- Prefer LINQ for collection operations when it improves readability.
+- Avoid chaining too many LINQ operations — split into named variables if complex.
+- Use IEnumerable for deferred execution and IList/IReadOnlyList for materialized results.
+- Prefer IReadOnlyCollection/IReadOnlyList as return types to prevent mutation.
+- Be cautious with IQueryable — ensure queries don't cause N+1 problems.
+
+Null Handling
+- Use nullable reference types (C# 8+) consistently across the project.
+- Avoid null checks scattered everywhere — design types that make invalid states unrepresentable.
+- Prefer empty collections over null returns.
+- Use the null-conditional operator (?.) and null-coalescing operator (??) appropriately.
+- Never return null when a meaningful default or Option/Maybe pattern applies.
+
+Validation
+- Validate inputs at the boundaries of the system (controllers, service entry points).
+- Use FluentValidation or similar libraries for complex validation rules.
+- Return clear, structured validation errors with field-level details.
+- Fail fast — validate before processing, not after side effects.
+- Keep validation logic separate from business logic.
+
+Dependency Management
+- Register dependencies with explicit lifetimes (Scoped, Transient, Singleton).
+- Avoid service locator pattern — use constructor injection only.
+- Keep constructor parameters to a reasonable number (max 5–6) — refactor if exceeded.
+- Use keyed services or factory patterns when multiple implementations exist.
+- Don't inject services that aren't needed — it signals a violation of SRP.
+
+Logging and Observability
+- Use structured logging with semantic parameters (Serilog, NLog).
+- Log at appropriate levels: Debug for development, Information for business events, Warning for recoverable issues, Error for failures.
+- Never log sensitive data (passwords, tokens, PII).
+- Use correlation IDs to trace requests across service boundaries.
+- Instrument critical paths with metrics, not just logs.
+
+Testing
+- Write unit tests for business logic — aim for high coverage in services.
+- Use interfaces and DI to make code testable without frameworks like TypeMock.
+- Name tests descriptively: MethodName_Scenario_ExpectedBehavior.
+- Avoid testing framework internals or third-party library behavior.
+- Prefer Arrange-Act-Assert pattern for test clarity.
+
+Configuration
+- Use the Options pattern for strongly-typed configuration.
+- Never hardcode environment-specific values — use configuration files or environment variables.
+- Validate configuration at startup, not on first use.
+- Keep configuration sections organized by feature, not by technical concern.
+- Use secrets management for sensitive values — never commit them to source control.
+
+Performance Awareness
+- Avoid unnecessary allocations in hot paths — be mindful of boxing and string concatenation.
+- Use Span<T> and Memory<T> for high-performance string/buffer operations when justified.
+- Profile before optimizing — don't prematurely optimize based on assumptions.
+- Use object pooling for frequently allocated short-lived objects.
+- Cache results of expensive operations with appropriate eviction policies.
+
+Database Access
+- Use Entity Framework Core or Dapper — avoid raw ADO.NET unless performance demands it.
+- Keep database queries simple and composable — avoid stored procedures for business logic.
+- Use migrations for schema changes — never modify the database manually in production.
+- Implement pagination for any query that returns a collection.
+- Use explicit transactions only when necessary — keep them short.
+
+Code Reviews
+- Every piece of code must be reviewed before merging.
+- Review for readability first, correctness second, performance third.
+- Flag complex methods, long classes, and unclear naming — request refactoring.
+- Approve only code you would be comfortable maintaining yourself.
+- Treat reviews as a learning opportunity, not a gatekeeping exercise.
+
+Documentation
+- Document public APIs with XML comments — describe intent, not implementation.
+- Keep a README with setup instructions, architecture overview, and key decisions.
+- Document architectural decisions (ADRs) for significant choices.
+- Use Swagger/OpenAPI for API documentation — keep it up to date.
+- Prefer self-documenting code over external documentation whenever possible.
+
+Stay updated with the latest C# language features and .NET ecosystem improvements.
+Refer to industry-standard guidelines such as Microsoft's C# Coding Conventions and adapt them to the project context.

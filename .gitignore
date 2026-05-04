@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+scripts/.venv-docx/
+
+# Next.js
+apps/web/.next/
+apps/web/out/
+
+# .NET
+services/api/**/bin/
+services/api/**/obj/
+*.user
+*.suo
+
+# IDE / OS
+.DS_Store
+.idea/
+*.swp
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+*.log
+
+# Playwright MCP / local tooling
+.playwright-mcp/
